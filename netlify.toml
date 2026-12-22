@@ -1,0 +1,14 @@
+[build]
+  publish = "."
+  # WhatsApp necesita la dirección completa de la imagen: Netlify completa acá el dominio del sitio
+  command = "sed -i \"s|__URL__|$URL|g\" index.html"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.ics"
+  [headers.values]
+    Content-Type = "text/calendar; charset=utf-8"

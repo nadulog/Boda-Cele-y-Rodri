@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos casamos · Cele &amp; Rodri</title>
+  <meta name="claude:search" content="Invitación de casamiento web en tonos verde menta y pastel. Un escarabajo verde agua maneja por un camino punteado mientras se baja por la invitación: fecha, cuenta regresiva, ubicación, dress code, regalos y confirmación.">
+  <meta name="description" content="Cele y Rodri se casan el sábado 13 de febrero de 2027 en El Pinar, Bahía Blanca. ¡Te esperamos!">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:url" content="__URL__/">
+  <meta property="og:title" content="Nos casamos · Cele &amp; Rodri">
+  <meta property="og:description" content="Sábado 13 de febrero de 2027 · El Pinar, Bahía Blanca. Subite, que arrancamos 💚">
+  <meta property="og:image" content="__URL__/assets/og-cele-rodri.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Cele y Rodri abrazados frente al mar">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#c9efe9">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Sacramento&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en-entrada">
+  <!-- Entrada: el toque habilita el sonido en el celular -->
+  <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-label="Entrar a la invitación">
+    <div class="entrada__caja">
+      <img class="entrada__auto" src="assets/auto.png" width="655" height="355" alt="">
+      <p class="entrada__casamos">Nos casamos</p>
+      <p class="entrada__nombres">Cele &amp; Rodri</p>
+      <button type="button" data-entrar="con">Arrancar con música</button>
+      <button type="button" data-entrar="sin">Arrancar sin música</button>
+    </div>
+  </div>
+  <!-- Canción de entrada: cuando esté definida, poner el archivo en assets/ y completar src (ej.: assets/cancion.mp3) -->
+  <audio id="musica-fondo" loop preload="auto"></audio>
+  <button class="sonido" id="sonido" type="button" aria-label="Activar música" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12M9 9.5l11-2"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="tachado" d="M3 3l18 18"/></svg>
+  </button>
+
+  <main class="invitacion">
+
+    <!-- 1. Portada -->
+    <section class="pieza" style="--ancho:941">
+      <h1 class="solo-lector">Nos casamos: Cele y Rodri, 13 de febrero de 2027</h1>
+      <img src="assets/portada.jpg" width="941" height="1672" fetchpriority="high" alt="Nos casamos. Cele &amp; Rodri, 13 de febrero de 2027. Foto de los dos abrazados en la playa. Destino: la pista.">
+      <span class="nube" aria-hidden="true" style="--y:18;--w:190;--dur:46s;--retraso:-8s;--o:0.9"></span>
+      <span class="nube" aria-hidden="true" style="--y:48;--w:120;--dur:62s;--retraso:-40s;--o:0.7"></span>
+    </section>
+
+    <!-- 2. Invitados (nombres y lugares llegan con ?invite=TOKEN) -->
+    <section class="pieza" data-fx style="--ancho:1122" aria-label="Invitados">
+            <span class="nube" aria-hidden="true" style="--y:20;--w:210;--dur:52s;--retraso:-30s;--o:0.85"></span>
+      <span class="nube" aria-hidden="true" style="--y:58;--w:140;--dur:70s;--retraso:-5s;--o:0.65"></span>
+      <img id="imagen-invitados" src="assets/invitados.jpg" width="1122" height="1402" alt="La mejor parte es con quién. Esta invitación es para vos.">
+      <p class="nombres" id="nombres-invitados"></p>
+      <p class="lugares" id="cantidad-lugares"></p>
+      <!-- Copas que brindan (recortadas del dibujo) -->
+      <img class="fx copa" src="assets/fx/copa.png" width="83" height="120" alt="" style="--x:866;--y:1218;--w:83">
+      <img class="fx vaso" src="assets/fx/vaso.png" width="65" height="89" alt="" style="--x:949;--y:1236;--w:65">
+      <svg class="fx chispas" viewBox="0 0 110 80" aria-hidden="true" style="--x:900;--y:1158;--w:110"><path d="M40 52 30 30M55 46l2-26M70 52l14-18M30 62 12 58M80 62l18-6"/></svg>
+    </section>
+
+    <!-- 3. Fecha: acá está estacionado el escarabajo -->
+    <section class="pieza" data-pieza="fecha" style="--ancho:1086" aria-label="Fecha y hora">
+      <img src="assets/fecha.jpg" width="1086" height="1448" alt="Hora de arrancar. Sábado 13.02.2027. Recepción 19:30 h. ¿La vuelta? Hasta que salga el sol.">
+      <a class="hot" href="cele-y-rodri.ics" aria-label="Agregar al calendario" style="--x:230;--y:815;--w:626;--h:124"></a>
+      <img class="auto" id="auto" src="assets/auto.png" width="655" height="355" alt="Escarabajo verde agua">
+      <p class="globo" id="globo" aria-hidden="true">¡Bip bip! Llegamos 🎉</p>
+    </section>
+
+    <!-- 4. Cuenta regresiva -->
+    <section class="pieza" data-pieza="cuenta" style="--ancho:1122" aria-label="Cuenta regresiva">
+      <img src="assets/cuenta.jpg" width="1122" height="1402" alt="Falta poquito. Andá practicando los pasos.">
+      <span class="num" id="dias" style="--x:171.5"></span>
+      <span class="num" id="horas" style="--x:436.5"></span>
+      <span class="num" id="minutos" style="--x:702"></span>
+      <span class="num" id="segundos" style="--x:963.5"></span>
+    </section>
+
+    <!-- 5. Cómo llegar -->
+    <section class="pieza" data-pieza="llegar" style="--ancho:1122" aria-label="Cómo llegar">
+      <span class="pulso" id="pulso" aria-hidden="true" style="--x:763.1;--y:624.4"></span>
+      <img src="assets/llegar.jpg" width="1122" height="1402" alt="Llegamos: El Pinar. Guido Spano 1675, Bahía Blanca.">
+      <a class="hot" href="https://www.google.com/maps/dir/?api=1&amp;destination=El%20Pinar%20Eventos%2C%20Guido%20Spano%201675%2C%20Bah%C3%ADa%20Blanca" target="_blank" rel="noopener" aria-label="Cómo llegar a El Pinar en Google Maps" style="--x:105;--y:908;--w:474;--h:144"></a>
+    </section>
+
+    <!-- 6. Dress code -->
+    <section class="pieza" data-fx style="--ancho:1122" aria-label="Dress code">
+      <img src="assets/dresscode.jpg" width="1122" height="1402" alt="¿Qué me pongo? Algo lindo y cómodo. Si te deja bailar, va. El blanco y los tonos similares se reservan para la novia.">
+      <img class="fx zapato mocasin" src="assets/fx/mocasin.png" width="415" height="336" alt="" style="--x:140;--y:653;--w:415">
+      <img class="fx zapato sandalia" src="assets/fx/sandalia.png" width="463" height="395" alt="" style="--x:533;--y:445;--w:463">
+    </section>
+
+    <!-- 6b. Galería: carrusel de fotos (assets/galeria/01..30.jpg, en orden) -->
+    <section class="pieza galeria" data-fx style="--ancho:1122" aria-label="Galería de fotos">
+      <h2 class="galeria__titulo">Nuestro recorrido</h2>
+      <p class="galeria__sub">Algunas paradas del viaje que nos trajo hasta acá</p>
+      <div class="carrusel" id="carrusel" tabindex="0" aria-roledescription="carrusel" aria-label="Fotos de Cele y Rodri">
+          <figure class="foto" style="--r:1.3333" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/01.jpg" width="604" height="453" loading="eager" decoding="async" alt="Cele y Rodri, foto 1 de 30"></figure>
+          <figure class="foto" style="--r:1.3333" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/02.jpg" width="720" height="540" loading="eager" decoding="async" alt="Cele y Rodri, foto 2 de 30"></figure>
+          <figure class="foto" style="--r:1.3333" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/03.jpg" width="720" height="540" loading="lazy" decoding="async" alt="Cele y Rodri, foto 3 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/04.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 4 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/05.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 5 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/06.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 6 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/07.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 7 de 30"></figure>
+          <figure class="foto" style="--r:1.7986" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/08.jpg" width="1000" height="556" loading="lazy" decoding="async" alt="Cele y Rodri, foto 8 de 30"></figure>
+          <figure class="foto" style="--r:2" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/09.jpg" width="1000" height="500" loading="lazy" decoding="async" alt="Cele y Rodri, foto 9 de 30"></figure>
+          <figure class="foto" style="--r:1.3333" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/10.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Cele y Rodri, foto 10 de 30"></figure>
+          <figure class="foto" style="--r:1" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/11.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 11 de 30"></figure>
+          <figure class="foto" style="--r:1.3333" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/12.jpg" width="1000" height="750" loading="lazy" decoding="async" alt="Cele y Rodri, foto 12 de 30"></figure>
+          <figure class="foto" style="--r:0.5" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/13.jpg" width="500" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 13 de 30"></figure>
+          <figure class="foto" style="--r:0.75" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/14.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 14 de 30"></figure>
+          <figure class="foto" style="--r:1.4006" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/15.jpg" width="1000" height="714" loading="lazy" decoding="async" alt="Cele y Rodri, foto 15 de 30"></figure>
+          <figure class="foto" style="--r:0.738" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/16.jpg" width="738" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 16 de 30"></figure>
+          <figure class="foto" style="--r:0.966" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/17.jpg" width="966" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 17 de 30"></figure>
+          <figure class="foto" style="--r:1" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/18.jpg" width="1000" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 18 de 30"></figure>
+          <figure class="foto" style="--r:0.75" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/19.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 19 de 30"></figure>
+          <figure class="foto" style="--r:1.1602" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/20.jpg" width="804" height="693" loading="lazy" decoding="async" alt="Cele y Rodri, foto 20 de 30"></figure>
+          <figure class="foto" style="--r:1.0648" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/21.jpg" width="953" height="895" loading="lazy" decoding="async" alt="Cele y Rodri, foto 21 de 30"></figure>
+          <figure class="foto" style="--r:1.5314" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/22.jpg" width="1000" height="653" loading="lazy" decoding="async" alt="Cele y Rodri, foto 22 de 30"></figure>
+          <figure class="foto" style="--r:0.756" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/23.jpg" width="756" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 23 de 30"></figure>
+          <figure class="foto" style="--r:1.3423" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/24.jpg" width="1000" height="745" loading="lazy" decoding="async" alt="Cele y Rodri, foto 24 de 30"></figure>
+          <figure class="foto" style="--r:0.763" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/25.jpg" width="763" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 25 de 30"></figure>
+          <figure class="foto" style="--r:0.75" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/26.jpg" width="750" height="1000" loading="lazy" decoding="async" alt="Cele y Rodri, foto 26 de 30"></figure>
+          <figure class="foto" style="--r:1.5015" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/27.jpg" width="1000" height="666" loading="lazy" decoding="async" alt="Cele y Rodri, foto 27 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/28.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 28 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/29.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 29 de 30"></figure>
+          <figure class="foto" style="--r:1.4993" role="button" tabindex="0" aria-label="Ver foto en grande"><img src="assets/galeria/30.jpg" width="1000" height="667" loading="lazy" decoding="async" alt="Cele y Rodri, foto 30 de 30"></figure>
+      </div>
+      <div class="galeria__control">
+        <button type="button" class="galeria__flecha" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p class="galeria__cuenta" aria-live="polite"><span id="foto-actual">1</span> / 30</p>
+        <button type="button" class="galeria__flecha" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </section>
+    <!-- 7. Música -->
+    <section class="pieza" data-fx="musica" style="--ancho:1122" aria-label="Música">
+      <img src="assets/musica.jpg" width="1122" height="1402" alt="Sintonizá la fiesta. ¿Qué canción no puede faltar en la pista?">
+      <button class="hot radio-toque" type="button" data-sintoniza aria-label="Tocar la radio para sintonizar" style="--x:225;--y:690;--w:640;--h:315"></button>
+      <span class="fx aguja" aria-hidden="true" style="--x:592;--y:757;--w:8"></span>
+      <img class="fx perilla perilla-der" src="assets/fx/perilla-der.png" width="60" height="60" alt="" style="--x:794;--y:797;--w:60">
+      <img class="fx perilla perilla-izq" src="assets/fx/perilla-izq.png" width="70" height="70" alt="" style="--x:363;--y:837;--w:70">
+      <a class="hot" href="https://open.spotify.com/playlist/2q0cNoPwfwpeidxWbC02Gy?si=VfEEuBl0Sp-llmia79uIhA&amp;utm_source=whatsapp&amp;pi=8SFYldMoSsaUI&amp;pt=07cf7d4b343777f546fc8604e0039e36" target="_blank" rel="noopener" aria-label="Sumar un tema a la playlist de Spotify" style="--x:272;--y:1148;--w:578;--h:142"></a>
+    </section>
+
+    <!-- 8. Regalos -->
+    <section class="pieza" data-fx style="--ancho:1122" aria-label="Regalos">
+      <img src="assets/regalos.jpg" width="1122" height="1402" alt="Un mimo extra. Lo más lindo es que vengas. Si querés hacernos un regalo, podés hacerlo por transferencia.">
+      <img class="fx sobre" id="sobre" src="assets/fx/sobre.png" width="691" height="525" alt="" style="--x:330;--y:604;--w:691">
+      <button class="hot" type="button" data-abre="modal-datos" data-previo="sobre" aria-label="Ver datos para transferir" style="--x:78;--y:1198;--w:410;--h:132"></button>
+    </section>
+
+    <!-- 9. Álbum compartido -->
+    <section class="pieza" data-fx="album" style="--ancho:1122" aria-label="Álbum de fotos">
+      <img src="assets/album.jpg" width="1122" height="1402" alt="Las postales de la fiesta. En BloomKeep armamos el álbum entre todos. Sumá tus fotos de la noche.">
+      <img class="fx tira" src="assets/fx/tira.png" width="718" height="328" alt="" style="--x:302;--y:492;--w:718">
+      <span class="flash" aria-hidden="true"></span>
+      <a class="hot" href="https://app.bloomkeep.site/boda-cele-rodri" target="_blank" rel="noopener" aria-label="Entrar al álbum de BloomKeep" style="--x:80;--y:1198;--w:512;--h:134"></a>
+    </section>
+
+    <!-- 10. Confirmación -->
+    <section class="pieza" style="--ancho:1122" aria-label="Confirmación de asistencia">
+      <img src="assets/confirmacion.jpg" width="1122" height="1402" alt="¿Nos vemos en la pista? Confirmá hasta el 20 de enero.">
+      <span class="nube" aria-hidden="true" style="--y:12;--w:200;--dur:50s;--retraso:-12s;--o:0.9"></span>
+      <span class="nube" aria-hidden="true" style="--y:38;--w:130;--dur:66s;--retraso:-45s;--o:0.7"></span>
+      <!-- Con ?invite=TOKEN válido, assets/invitation-personalization.js arma el enlace con el invitado -->
+      <a class="hot" id="boton-confirmar" href="https://bloomdate-rsvp.netlify.app/r/boda-cele-y-rodri" target="_blank" rel="noopener" aria-label="Confirmar asistencia" style="--x:182;--y:1203;--w:758;--h:144"></a>
+    </section>
+
+    <!-- 11. Footer -->
+    <footer class="pieza" data-fx style="--ancho:1086">
+      <img src="assets/footer.jpg" width="1086" height="362" alt="Creado con mucho amor por BloomDate">
+      <svg class="fx sol" viewBox="0 0 120 120" aria-hidden="true" style="--x:935;--y:200;--w:120"><g class="rayos"><path d="M60 6v14M60 100v14M6 60h14M100 60h14M22 22l10 10M88 88l10 10M98 22 88 32M32 88 22 98"/></g><circle cx="60" cy="60" r="27"/></svg>
+      <a class="hot" href="https://wa.me/541140436324" target="_blank" rel="noopener" aria-label="WhatsApp de BloomDate" style="--x:362;--y:168;--w:106;--h:106"></a>
+      <a class="hot" href="https://www.instagram.com/bloomdate.invitaciones/" target="_blank" rel="noopener" aria-label="Instagram de BloomDate" style="--x:490;--y:168;--w:106;--h:106"></a>
+      <a class="hot" href="https://bloomdate-site.netlify.app/" target="_blank" rel="noopener" aria-label="Web de BloomDate" style="--x:617;--y:168;--w:106;--h:106"></a>
+    </footer>
+  </main>
+
+  <dialog class="modal" id="modal-datos" style="--ancho:972;--alto:1159" aria-label="Datos para regalar">
+    <div class="hoja">
+      <img src="assets/modal-datos.jpg" width="972" height="1159" alt="Datos para regalar. Alias: Boda.celeyro. Titulares: Rodrigo De Luca y Celeste Lomascolo.">
+      <button class="hot" type="button" data-cerrar aria-label="Cerrar" style="--x:830;--y:20;--w:120;--h:120"></button>
+      <button class="hot" type="button" data-copia="Boda.celeyro" data-aviso="Alias copiado 💚" aria-label="Copiar alias" style="--x:92;--y:922;--w:788;--h:160"></button>
+      <p class="aviso" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- Visor de la galería: la foto en grande -->
+  <dialog class="visor" id="visor" aria-label="Foto en grande">
+    <button type="button" class="visor__cerrar" data-cerrar aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <figure class="visor__marco"><img id="visor-img" alt=""></figure>
+    <div class="visor__control">
+      <button type="button" class="galeria__flecha" data-visor="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="galeria__cuenta" aria-live="polite"><span id="visor-actual">1</span> / 30</p>
+      <button type="button" class="galeria__flecha" data-visor="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </dialog>
+  <p class="aviso aviso--pagina" id="aviso" role="status"></p>
+
+  <script src="assets/ruta.js"></script>
+  <script src="script.js"></script>
+  <script src="assets/invitation-personalization.js"></script>
+</body>
+</html>
