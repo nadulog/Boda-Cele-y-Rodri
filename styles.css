@@ -52,7 +52,11 @@ body.modal-abierto { overflow: hidden; }
 }
 /* Latitas y cartel "recién casados" (recortados de la foto de referencia, _fuentes-piezas/latas): la imagen cubre x -150..660, y 200..460 de auto.png */
 .auto > img, .entrada__auto > img { display: block; width: 100%; height: auto; }
-.auto > .latas, .entrada__auto > .latas { position: absolute; left: -22.901%; top: 56.338%; width: 123.664%; height: auto; pointer-events: none; }
+.auto > .latas, .auto > .cartel, .entrada__auto > .latas, .entrada__auto > .cartel { position: absolute; left: -22.901%; top: 56.338%; width: 123.664%; height: auto; pointer-events: none; }
+/* las latitas cuelgan del cartel (debajo del centro del cartel) y se sacuden cuando el auto anda: script.js */
+.latas { transform-origin: 33.8% 33.2%; }
+.entrada.arranca .latas { animation: traqueteo .16s linear infinite; }
+@keyframes traqueteo { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(4deg) translateY(-2%); } 50% { transform: rotate(7deg) translateY(0); } 75% { transform: rotate(3deg) translateY(-3%); } }
 .entrada__auto { position: relative; }
 
 /* Entrada y música */

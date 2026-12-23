@@ -380,6 +380,7 @@
 
   var globo = $("#globo"), pulso = $("#pulso"), ESCAPE = [99 - 329, 305 - 273]; // caño de escape, respecto del ancla (px de la foto)
   var arrancado = false, tArranque = -1e9, llego = false, tLlegada = 0, ultimoHumo = 0, humos = 0;
+  var latas = auto.querySelector(".latas"), traq = 0; // latitas: cuánto vienen sacudiéndose (0..1)
 
   // humito: nube blanca que sale del escape y se desvanece hacia atrás
   function humo(p, sc, fuerza) {
@@ -431,6 +432,16 @@
       globo.classList.add("ver");
       var gw = globo.offsetWidth, gh = globo.offsetHeight, gx = Math.max(6, Math.min(fecha.clientWidth - gw - 6, p[0] - gw / 2)), gy = p[1] - 150 * u - gh;
       globo.style.transform = "translate(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px)";
+    }
+    // latitas: se sacuden y rebotan según la velocidad, y se calman de a poco cuando el auto frena
+    var vel = Math.abs(cur - antes) / u; if (ahora - tArranque < 650) vel = Math.max(vel, 3);
+    traq = Math.max(traq * .93, Math.min(1, vel / 8));
+    if (latas) {
+      if (traq > .01 || salto) {
+        var t = ahora / 1000, rot = traq * (5 + Math.sin(t * 31) * 4 + Math.sin(t * 47) * 2.5) + (salto ? Math.sin(tl / 90) * 7 : 0);
+        var bote = -Math.abs(Math.sin(t * 23)) * 3.5 * traq + (salto ? salto / u * .05 : 0);
+        latas.style.transform = "rotate(" + rot.toFixed(2) + "deg) translateY(" + bote.toFixed(2) + "%)"; seguir = true;
+      } else if (latas.style.transform) latas.style.transform = "";
     }
     auto.style.transform = "translate(" + (p[0] - ANCLA[0] * u + jx).toFixed(2) + "px," + (p[1] - ANCLA[1] * u + jy + salto).toFixed(2) + "px) rotate(" + giro.toFixed(2) + "deg) scale(" + (cara * sc).toFixed(4) + "," + sc.toFixed(4) + ")";
     if (seguir || cur !== meta || Math.abs(corto(obj - giro)) > .05) pedir();
