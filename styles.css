@@ -259,3 +259,10 @@ body.en-entrada { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .nube { animation: none; transform: translateX(calc(60cqw - var(--w) * var(--u))); } }
 .radio-toque { border-radius: calc(60 * var(--u)); } /* toda la radio se puede tocar */
 .radio-toque:active { background-color: transparent; }
+
+/* Texto escrito sobre una pieza (en vez de impreso en la imagen): Montserrat (grosor 560, entre Medium y SemiBold) como el diseño.
+   Medido sobre el original: 58 px de cuerpo, una línea cada 73 px, primera línea de base en y = 400 */
+.texto-pieza {
+  position: absolute; z-index: 2; left: calc(85 * var(--u)); top: calc(343.3 * var(--u)); margin: 0;
+  font-weight: 560; font-size: calc(57.7 * var(--u)); line-height: calc(73 * var(--u)); color: #064637; white-space: nowrap;
+}
