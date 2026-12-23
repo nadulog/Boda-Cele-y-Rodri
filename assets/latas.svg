@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 655 430" width="655" height="430">
+  <!-- Latitas de recién casados atadas al paragolpes del escarabajo (mismas coordenadas que auto.png: 655 de ancho) -->
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1">
+      <stop offset="0" stop-color="#8e9a99"/><stop offset=".3" stop-color="#e9efee"/>
+      <stop offset=".55" stop-color="#ffffff"/><stop offset="1" stop-color="#7f8b8a"/>
+    </linearGradient>
+    <linearGradient id="brillo" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/>
+    </linearGradient>
+    <g id="lata">
+      <rect x="-21" y="0" width="42" height="56" rx="4" fill="url(#metal)" stroke="#6f7b7a" stroke-width="1.5"/>
+      <rect x="-21" y="15" width="42" height="27" fill="currentColor"/>
+      <rect x="-21" y="15" width="42" height="27" fill="url(#brillo)"/>
+      <path d="M-21 8h42M-21 49h42" stroke="#7d8988" stroke-width="1.4" fill="none"/>
+      <ellipse cx="0" cy="0" rx="21" ry="6" fill="#dfe6e5" stroke="#6f7b7a" stroke-width="1.5"/>
+      <ellipse cx="0" cy="0" rx="15" ry="3.8" fill="none" stroke="#9aa5a4" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <style>
+    .l { animation: hamaca 1.6s ease-in-out infinite alternate; }
+    .l2 { animation-duration: 1.25s; animation-delay: -.5s; }
+    .l3 { animation-duration: 1.45s; animation-delay: -.9s; }
+    .l4 { animation-duration: 1.1s; animation-delay: -.3s; }
+    @keyframes hamaca { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+    @media (prefers-reduced-motion: reduce) { .l { animation: none; } }
+    .hilo { fill: none; stroke: #8b7457; stroke-width: 2.4; stroke-linecap: round; }
+  </style>
+
+  <g class="l l1" style="transform-origin: 72px 262px">
+    <path class="hilo" d="M72 262 Q58 300 44 336"/>
+    <use href="#lata" transform="translate(44 336) rotate(14)" color="#f3c9c4"/>
+  </g>
+  <g class="l l2" style="transform-origin: 128px 268px">
+    <path class="hilo" d="M128 268 Q120 320 112 366"/>
+    <use href="#lata" transform="translate(112 366) rotate(6)" color="#bfe6d4"/>
+  </g>
+  <g class="l l3" style="transform-origin: 192px 268px">
+    <path class="hilo" d="M192 268 Q190 312 186 352"/>
+    <use href="#lata" transform="translate(186 352) rotate(-4)" color="#f1dfb8"/>
+  </g>
+  <g class="l l4" style="transform-origin: 250px 264px">
+    <path class="hilo" d="M250 264 Q258 296 266 326"/>
+    <use href="#lata" transform="translate(266 326) rotate(-12)" color="#c9dcf0"/>
+  </g>
+</svg>

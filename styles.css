@@ -50,6 +50,10 @@ body.modal-abierto { overflow: hidden; }
   left: calc(21 * var(--u)); top: calc(1017 * var(--u)); width: calc(655 * var(--u)); height: auto;
   transform-origin: calc(329 * var(--u)) calc(273 * var(--u)); will-change: transform;
 }
+/* Latitas de recién casados: un SVG del mismo ancho que la foto del auto, encima, que se mueve con él */
+.auto > img, .entrada__auto > img { display: block; width: 100%; height: auto; }
+.auto > .latas, .entrada__auto > .latas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.entrada__auto { position: relative; }
 
 /* Entrada y música */
 body.en-entrada { overflow: hidden; }
@@ -59,7 +63,7 @@ body.en-entrada { overflow: hidden; }
 }
 .entrada.lista { opacity: 0; visibility: hidden; pointer-events: none; }
 .entrada__caja { position: relative; width: min(100%, 330px); text-align: center; color: var(--verde); }
-.entrada__auto { display: block; width: 190px; height: auto; margin: 0 auto 10px; filter: drop-shadow(0 6px 10px rgba(5, 75, 60, .18)); animation: ralenti 1.1s ease-in-out infinite; }
+.entrada__auto { display: block; width: 190px; height: auto; margin: 0 auto 34px; filter: drop-shadow(0 6px 10px rgba(5, 75, 60, .18)); animation: ralenti 1.1s ease-in-out infinite; }
 @keyframes ralenti { 50% { transform: translateY(-2px) rotate(-.6deg); } }
 .entrada.enciende .entrada__auto { animation: temblar .09s linear infinite; } /* motor arrancando */
 @keyframes temblar { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1px, 1px) rotate(-.4deg); } 50% { transform: translate(1px, -1px); } 75% { transform: translate(1px, 1px) rotate(.4deg); } }
