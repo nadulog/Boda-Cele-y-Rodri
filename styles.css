@@ -50,9 +50,9 @@ body.modal-abierto { overflow: hidden; }
   left: calc(21 * var(--u)); top: calc(1017 * var(--u)); width: calc(655 * var(--u)); height: auto;
   transform-origin: calc(329 * var(--u)) calc(273 * var(--u)); will-change: transform;
 }
-/* Latitas de recién casados: un SVG del mismo ancho que la foto del auto, encima, que se mueve con él */
+/* Latitas y cartel "recién casados" (recortados de la foto de referencia, _fuentes-piezas/latas): la imagen cubre x -150..660, y 200..460 de auto.png */
 .auto > img, .entrada__auto > img { display: block; width: 100%; height: auto; }
-.auto > .latas, .entrada__auto > .latas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.auto > .latas, .entrada__auto > .latas { position: absolute; left: -22.901%; top: 56.338%; width: 123.664%; height: auto; pointer-events: none; }
 .entrada__auto { position: relative; }
 
 /* Entrada y música */
