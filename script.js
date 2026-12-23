@@ -18,14 +18,27 @@
     sonido.classList.toggle("sonando", suena);
     sonido.setAttribute("aria-label", suena ? "Pausar música" : "Activar música");
   }
-  function sonar() { audio.volume = .72; var p = audio.play(); if (p) p.catch(verSonido); }
+  // la canción entra suave: arranca en silencio (dentro del toque, como piden los celulares) y sube después del motor
+  function sonar(suave) {
+    var VOL = .72; clearInterval(sonar.reloj);
+    audio.volume = suave ? 0 : VOL;
+    var p = audio.play(); if (p) p.catch(verSonido);
+    if (!suave) return;
+    var inicio = Date.now() + 1200;
+    sonar.reloj = setInterval(function () {
+      var k = (Date.now() - inicio) / 1800; if (k < 0) return;
+      audio.volume = Math.min(VOL, VOL * k); if (k >= 1) clearInterval(sonar.reloj);
+    }, 50);
+  }
+  // "Arrancar sin música" = silencio total: tampoco suenan motor, bocina ni radio
+  var conSonido = !hayMusica;
   audio.addEventListener("play", verSonido);
   audio.addEventListener("pause", verSonido);
   main.inert = true;
   $$("[data-entrar]").forEach(function (b) {
     b.addEventListener("click", function () {
       if (entrada.classList.contains("enciende")) return; // ya está arrancando
-      if (b.dataset.entrar === "con") sonar();
+      if (b.dataset.entrar === "con") { conSonido = true; sonar(true); }
       motor(true); setTimeout(bocina, 1350); // burro de arranque, motor y después ¡mic mic!
       var salir = function () {
         entrada.classList.add("arranca"); // el escarabajito sale andando, largando humo
@@ -42,7 +55,7 @@
       setTimeout(salir, 800);
     });
   });
-  sonido.addEventListener("click", function () { if (audio.paused) sonar(); else audio.pause(); });
+  sonido.addEventListener("click", function () { if (audio.paused) { conSonido = true; sonar(); } else audio.pause(); });
   document.addEventListener("visibilitychange", function () { // al salir (Maps, WhatsApp) se pausa y al volver sigue
     if (document.hidden) { seguir = !audio.paused; audio.pause(); } else if (seguir) { seguir = false; sonar(); }
   });
@@ -73,6 +86,7 @@
   // Motor: burro de arranque ("rrr-rrr"), arranca, "put-put-put" en ralentí y acelera al salir.
   // conBurro=false: solo ralentí y acelerada (cuando sale de donde está estacionado)
   function motor(conBurro) {
+    if (!conSonido) return;
     try {
       audioListo();
       var t0 = actx.currentTime + .03, tE = t0 + (conBurro ? .75 : 0), fin = tE + 1.5, salida = actx.createGain();
@@ -106,6 +120,7 @@
   }
   // Radio: sintonizar. Estática que sube y baja mientras se mueve la aguja, con silbiditos entre estaciones (~3 s)
   function sintonizar() {
+    if (!conSonido) return;
     try {
       audioListo();
       var t0 = actx.currentTime + .03, dur = 3, fin = t0 + dur, salida = actx.createGain();
@@ -134,6 +149,7 @@
     } catch (_e) {}
   }
   function bocina() {
+    if (!conSonido) return;
     try {
       audioListo();
       var t = actx.currentTime + .03, salida = actx.createGain();
